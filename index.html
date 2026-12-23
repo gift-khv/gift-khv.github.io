@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f2">
+<meta name="description" content="Магазин сувениров и подарков в Хабаровске. Воздушные шары, упаковка подарков и товары для праздников.">
+<title>Сувениры и подарки — Хабаровск</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #292333;
+  --muted: #766f7b;
+  --pink: #f46d91;
+  --orange: #ffad62;
+  --cream: #fff8f2;
+  --line: #f0e5df;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Manrope, Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 40px));
+  margin: auto;
+}
+
+/* ANIMATED BALLOONS */
+
+.balloon-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 54px;
+  height: 70px;
+  border-radius: 50% 50% 45% 45%;
+  opacity: 0.30;
+  animation: balloonFloat linear infinite;
+}
+
+.balloon::before {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 19px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 9px solid currentColor;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 55px;
+  background: currentColor;
+  left: 24px;
+  top: 68px;
+  opacity: 0.5;
+}
+
+.balloon:nth-child(1) {
+  left: 8%;
+  background: #f46d91;
+  color: #f46d91;
+  animation-duration: 19s;
+}
+
+.balloon:nth-child(2) {
+  left: 24%;
+  background: #ffad62;
+  color: #ffad62;
+  animation-duration: 23s;
+  animation-delay: -12s;
+}
+
+.balloon:nth-child(3) {
+  left: 45%;
+  background: #b9a4e8;
+  color: #b9a4e8;
+  animation-duration: 21s;
+  animation-delay: -6s;
+}
+
+.balloon:nth-child(4) {
+  left: 68%;
+  background: #f46d91;
+  color: #f46d91;
+  animation-duration: 24s;
+  animation-delay: -18s;
+}
+
+.balloon:nth-child(5) {
+  left: 88%;
+  background: #ffcf83;
+  color: #ffcf83;
+  animation-duration: 20s;
+  animation-delay: -9s;
+}
+
+@keyframes balloonFloat {
+  0% {
+    transform: translateY(0) translateX(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-55vh) translateX(45px) rotate(10deg);
+  }
+
+  100% {
+    transform: translateY(-115vh) translateX(-25px) rotate(-7deg);
+  }
+}
+
+/* CONTENT LAYERS */
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
+
+header {
+  padding: 20px 0;
+  background: rgba(255,248,242,.92);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(240,229,223,.8);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,var(--pink),var(--orange));
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 22px;
+}
+
+.navlinks {
+  display: flex;
+  gap: 28px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.navlinks a:hover {
+  color: var(--pink);
+}
+
+.call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--ink);
+  color: white;
+  padding: 13px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.call:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px #29233325;
+}
+
+/* HERO */
+
+.hero {
+  padding: 64px 0 54px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.02fr;
+  gap: 52px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c84e75;
+  background: #ffe8ee;
+  border-radius: 999px;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(38px,5.2vw,66px);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  margin: 20px 0;
+}
+
+.hero p {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 490px;
+  margin: 0 0 27px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 13px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.hero-photo {
+  position: relative;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 490px;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: 28px;
+  display: block;
+  box-shadow: 0 22px 55px #6d4a3a20;
+}
+
+.photo-note {
+  position: absolute;
+  left: -20px;
+  bottom: 22px;
+  background: white;
+  border-radius: 18px;
+  padding: 14px 18px;
+  box-shadow: 0 12px 35px #29233318;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.photo-note span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.fact {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 17px;
+}
+
+.fact b {
+  display: block;
+  font-size: 17px;
+}
+
+.fact span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* SECTIONS */
+
+section {
+  padding: 60px 0;
+  scroll-margin-top: 90px;
+}
+
+#top {
+  scroll-margin-top: 90px;
+}
+
+.section-head {
+  max-width: 650px;
+  margin-bottom: 28px;
+}
+
+.kicker {
+  color: #d45d80;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.section-head h2 {
+  font-size: clamp(28px,4vw,42px);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  margin: 8px 0;
+}
+
+.section-head p {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* FEATURES */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.feature {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #fff0e5;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+
+.feature h3 {
+  margin: 15px 0 6px;
+  font-size: 18px;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* REVIEWS */
+
+.reviews {
+  background: #fff;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+}
+
+.review {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  background: #fffdfa;
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-name {
+  font-weight: 800;
+}
+
+.stars {
+  color: #f5ad36;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+.review p {
+  margin: 12px 0 0;
+  color: #5f5864;
+  font-size: 14px;
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.rating-number {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+
+.rating-caption {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* CONTACTS */
+
+.visit {
+  background: linear-gradient(135deg,#fff0e9,#ffeaf0);
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr .9fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.visit-card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  border: 1px solid #f6dfe0;
+}
+
+.detail {
+  display: flex;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail:last-of-type {
+  border: 0;
+}
+
+.detail-icon {
+  font-size: 20px;
+  width: 28px;
+}
+
+.detail small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.detail b {
+  font-size: 15px;
+}
+
+.visit-side {
+  border-radius: 24px;
+  background: var(--ink);
+  color: white;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px;
+}
+
+.visit-side p {
+  color: #d2cbd7;
+}
+
+.visit-side .call {
+  background: linear-gradient(100deg,var(--pink),var(--orange));
+  align-self: flex-start;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .navlinks {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 38px;
+  }
+
+  .hero-grid,
+  .visit-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-photo img {
+    height: 390px;
+  }
+
+  .photo-note {
+    left: 12px;
+  }
+
+  .facts {
+    gap: 8px;
+  }
+
+  .fact {
+    padding: 12px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 45px 0;
+  }
+}
+
+@media(max-width:440px) {
+  .wrap {
+    width: min(100% - 28px,1120px);
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+
+  .nav>.call {
+    padding: 11px 13px;
+    font-size: 12px;
+  }
+
+  .hero-photo img {
+    height: 330px;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .balloon {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND BALLOONS -->
+
+<div class="balloon-background">
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">🎁</span>
+      <span>Сувениры<br>и подарки</span>
+    </a>
+
+    <nav class="navlinks">
+      <a href="#about">О магазине</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a class="call" href="tel:+79098669899">
+      ☎ Позвонить
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="wrap hero">
+  <div class="hero-grid">
+
+    <div>
+      <span class="eyebrow">🎈 Для ярких событий</span>
+
+      <h1>
+        Подарки,<br>
+        которые <span style="color:var(--pink)">радуют</span>
+      </h1>
+
+      <p>
+        Воздушные шары, сувениры и приятные мелочи
+        для праздников. Поможем подобрать подарок
+        и красиво его упаковать.
+      </p>
+
+      <div class="hero-actions">
+        <a class="call" href="tel:+79098669899">
+          ☎ +7 909 866-98-99
+        </a>
+
+        <a class="secondary" href="#contacts">
+          Как нас найти
+        </a>
+      </div>
+
+      <div class="facts">
+        <div class="fact">
+          <b>🎈 Шары</b>
+          <span>Для праздников и событий</span>
+        </div>
+
+        <div class="fact">
+          <b>🎀 Упаковка</b>
+          <span>Поможем оформить подарок</span>
+        </div>
+
+        <div class="fact">
+          <b>⭐ 4,0 / 5</b>
+          <span>10 оценок в карточке</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img src="assets/store.jpg"
+           alt="Магазин сувениров и подарков">
+
+      <div class="photo-note">
+        Всё для праздника
+        <span>Загляните к нам за настроением</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+
+    <div class="section-head">
+      <span class="kicker">О магазине</span>
+
+      <h2>Маленькие детали большого праздника</h2>
+
+      <p>
+        Здесь можно выбрать воздушные шары, сувениры
+        и товары для оформления подарков. Если нужна
+        помощь с выбором — позвоните или приходите
+        в магазин.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature">
+        <div class="feature-icon">🎈</div>
+        <h3>Воздушные шары</h3>
+        <p>
+          Шары для дня рождения, поздравления
+          и других особенных поводов.
+        </p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">🎁</div>
+        <h3>Подарки и сувениры</h3>
+        <p>
+          Разные приятные мелочи, чтобы порадовать
+          близких и друзей.
+        </p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">🎀</div>
+        <h3>Упаковка подарков</h3>
+        <p>
+          Поможем красиво упаковать покупку
+          и подготовить её к вручению.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+
+    <div class="section-head">
+      <span class="kicker">Мнение покупателей</span>
+
+      <h2>Нам доверяют свои праздники</h2>
+
+      <p>
+        Несколько отзывов покупателей
+        из карточки магазина.
+      </p>
+
+      <div class="rating-summary">
+        <span class="rating-number">4,0</span>
+
+        <div>
+          <div class="stars">★★★★☆</div>
+          <div class="rating-caption">
+            10 оценок в карточке магазина
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+
+      <article class="review">
+        <div class="review-top">
+          <span class="review-name">Натали</span>
+          <span class="stars">★★★★★</span>
+        </div>
+
+        <p>
+          Заказала шары на день рождения дочери.
+          Помогли подобрать цветовую гамму —
+          осталась довольна.
+        </p>
+      </article>
+
+      <article class="review">
+        <div class="review-top">
+          <span class="review-name">Никита</span>
+          <span class="stars">★★★★★</span>
+        </div>
+
+        <p>
+          Хороший магазин! Всегда покупаю здесь
+          шары и упаковку для подарков.
+          Очень хорошая продавец. Спасибо магазину!
+        </p>
+      </article>
+
+      <article class="review">
+        <div class="review-top">
+          <span class="review-name">Глеб</span>
+          <span class="stars">★★★★★</span>
+        </div>
+
+        <p>
+          Отличное место, брали шары
+          отличного качества.
+        </p>
+      </article>
+
+      <article class="review">
+        <div class="review-top">
+          <span class="review-name">Владислав</span>
+          <span class="stars">★★★★★</span>
+        </div>
+
+        <p>
+          Хорошо упаковали подарок, выручили.
+          И недорого.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="contacts">
+  <div class="wrap visit-grid">
+
+    <div class="visit-card">
+
+      <span class="kicker">Ждём вас</span>
+
+      <h2 style="font-size:32px;line-height:1.15;letter-spacing:-.04em;margin:8px 0 16px">
+        Приходите за подарками
+      </h2>
+
+      <div class="detail">
+        <span class="detail-icon">📍</span>
+
+        <div>
+          <small>Адрес</small>
+          <b>
+            ТЦ «Универсам», ул. Краснореченская,
+            44, 1 этаж
+          </b>
+          <small>
+            Южный микрорайон, Хабаровск, 680051
+          </small>
+        </div>
+      </div>
+
+      <div class="detail">
+        <span class="detail-icon">📞</span>
+
+        <div>
+          <small>Телефон</small>
+          <b>
+            <a href="tel:+79098669899">
+              +7 909 866-98-99
+            </a>
+          </b>
+        </div>
+      </div>
+
+      <div class="detail">
+        <span class="detail-icon">🕙</span>
+
+        <div>
+          <small>Время работы</small>
+          <b>Открытие в 10:00</b>
+        </div>
+      </div>
+
+      <a class="secondary"
+         style="margin-top:18px"
+         target="_blank"
+         rel="noopener"
+         href="https://2gis.ru/khabarovsk/search/Краснореченская%2044">
+        Построить маршрут ↗
+      </a>
+
+    </div>
+
+    <div class="visit-side">
+
+      <div>
+        <div style="font-size:42px">💝</div>
+
+        <h2 style="font-size:30px;line-height:1.15;letter-spacing:-.04em">
+          Нужен подарок или шары?
+        </h2>
+
+        <p>
+          Позвоните нам — подскажем по наличию
+          и поможем с выбором.
+        </p>
+      </div>
+
+      <a class="call" href="tel:+79098669899">
+        Позвонить в магазин ↗
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Магазин сувениров и подарков</span>
+    <span>Хабаровск · ТЦ «Универсам»</span>
+  </div>
+</footer>
+
+<script>
+function smoothScrollTo(target, duration = 1200) {
+  const startPosition = window.scrollY;
+  const targetPosition =
+    target.getBoundingClientRect().top + window.scrollY - 90;
+
+  const distance = targetPosition - startPosition;
+  let startTime = null;
+
+  function animation(currentTime) {
+    if (startTime === null) startTime = currentTime;
+
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+
+    const easing = progress < 0.5
+      ? 4 * progress * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+    window.scrollTo(
+      0,
+      startPosition + distance * easing
+    );
+
+    if (progress < 1) {
+      requestAnimationFrame(animation);
+    }
+  }
+
+  requestAnimationFrame(animation);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(event) {
+    const target = document.querySelector(
+      this.getAttribute('href')
+    );
+
+    if (target) {
+      event.preventDefault();
+      smoothScrollTo(target, 1200);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
